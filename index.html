@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,45 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Tailwind config for dark mode support
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: "#0f172a",
+                    }
+                }
+            }
+        }
+
+        // Dark mode toggle logic
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         
@@ -21,9 +60,12 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-
-        .glass-card:hover {
-            background: rgba(255, 255, 255, 0.1);
+        
+        /* Light mode overrides */
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
         }
 
         .gradient-text {
@@ -51,21 +93,33 @@
         .gradient-border-hover:hover::before {
             opacity: 1;
         }
+
+        /* Theme transition */
+        body, nav, main, section, div, span, h1, h2, h3, p, a, button {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-indigo-900 text-white min-h-screen selection:bg-purple-500/30">
+<body class="bg-slate-50 dark:bg-gradient-to-br dark:from-slate-900 dark:via-purple-900 dark:to-indigo-900 text-slate-900 dark:text-white min-h-screen selection:bg-purple-500/30">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-black/20 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <span class="text-xl font-bold gradient-text">
                 SY.KIM
             </span>
-            <div class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="#about" class="hover:text-purple-400 transition-colors">About</a>
-                <a href="#skills" class="hover:text-purple-400 transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-purple-400 transition-colors">Projects</a>
-                <a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a>
+            <div class="flex items-center space-x-4 md:space-x-8">
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Contact</a>
+                </div>
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2 rounded-full bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 transition-all text-slate-600 dark:text-yellow-400" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-sun block dark:hidden"></i>
+                    <i class="fa-solid fa-moon hidden dark:block"></i>
+                </button>
             </div>
         </div>
     </nav>
@@ -75,19 +129,19 @@
         <div class="max-w-5xl mx-auto text-center">
             <div class="mb-8 relative inline-block">
                 <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 p-1 mx-auto shadow-2xl">
-                    <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden">
-                        <i class="fa-solid fa-user text-5xl text-purple-300"></i>
+                    <div class="w-full h-full rounded-full bg-white dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-user text-5xl text-purple-400 dark:text-purple-300"></i>
                     </div>
                 </div>
-                <div class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-slate-900" title="Available for work"></div>
+                <div class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-slate-50 dark:border-slate-900" title="Available for work"></div>
             </div>
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight text-slate-900 dark:text-white">
                 김서연 (Kim Seoyeon)
             </h1>
-            <p class="text-xl md:text-2xl text-purple-200 font-light mb-6">
+            <p class="text-xl md:text-2xl text-purple-600 dark:text-purple-200 font-light mb-6">
                 프론트엔드 개발자
             </p>
-            <div class="inline-block px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm md:text-base">
+            <div class="inline-block px-4 py-2 rounded-full bg-purple-100 dark:bg-white/10 border border-purple-200 dark:border-white/20 backdrop-blur-sm text-sm md:text-base text-purple-900 dark:text-white font-medium md:font-normal">
                 ✨ 사용자 경험을 최우선으로 생각하는 프론트엔드 개발자입니다.
             </div>
         </div>
@@ -100,12 +154,12 @@
         <section id="about" class="scroll-mt-24">
             <div class="glass-card rounded-3xl p-8 md:p-12 transition-all duration-300 group shadow-xl">
                 <div class="flex items-center mb-6">
-                    <div class="p-3 bg-purple-500/20 rounded-xl mr-4 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-earth-americas text-purple-400 text-xl"></i>
+                    <div class="p-3 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl mr-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-earth-americas text-purple-600 dark:text-purple-400 text-xl"></i>
                     </div>
                     <h2 class="text-3xl font-bold">About Me</h2>
                 </div>
-                <p class="text-lg leading-relaxed text-slate-300 max-w-3xl">
+                <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-3xl">
                     안녕하세요! 3년차 프론트엔드 개발자 김서연입니다. 사용자가 직관적으로 사용할 수 있는 인터페이스를 만드는 것에 열정을 가지고 있습니다. 최신 웹 기술을 활용하여 빠르고 아름다운 웹 애플리케이션을 개발하는 것을 즐깁니다.
                 </p>
             </div>
@@ -114,57 +168,57 @@
         <!-- Skills Section -->
         <section id="skills" class="scroll-mt-24">
             <div class="flex items-center mb-10">
-                <div class="p-3 bg-indigo-500/20 rounded-xl mr-4">
-                    <i class="fa-solid fa-code text-indigo-400 text-xl"></i>
+                <div class="p-3 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-xl mr-4">
+                    <i class="fa-solid fa-code text-indigo-600 dark:text-indigo-400 text-xl"></i>
                 </div>
                 <h2 class="text-3xl font-bold">Technical Skills</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Frontend -->
                 <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition-colors shadow-lg">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-300 flex items-center">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600 dark:text-purple-300 flex items-center">
                         <i class="fa-solid fa-terminal mr-2 text-sm"></i> Frontend
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">React</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Next.js</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">TypeScript</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Vue.js</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">React</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Next.js</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">TypeScript</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Vue.js</span>
                     </div>
                 </div>
                 <!-- Styling -->
                 <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition-colors shadow-lg">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-300 flex items-center">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600 dark:text-purple-300 flex items-center">
                         <i class="fa-solid fa-palette mr-2 text-sm"></i> Styling
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">CSS3</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Sass</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Tailwind CSS</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Styled-components</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">CSS3</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Sass</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Styled-components</span>
                     </div>
                 </div>
                 <!-- Tools -->
                 <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition-colors shadow-lg">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-300 flex items-center">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600 dark:text-purple-300 flex items-center">
                         <i class="fa-solid fa-briefcase mr-2 text-sm"></i> Tools
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Git</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Figma</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Webpack</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Vite</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Git</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Figma</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Webpack</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Vite</span>
                     </div>
                 </div>
                 <!-- Others -->
                 <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition-colors shadow-lg">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-300 flex items-center">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600 dark:text-purple-300 flex items-center">
                         <i class="fa-solid fa-layer-group mr-2 text-sm"></i> Others
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">REST API</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">GraphQL</span>
-                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-purple-500/20 transition-colors cursor-default">Firebase</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">REST API</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">GraphQL</span>
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-purple-500/10 dark:hover:bg-purple-500/20 transition-colors cursor-default font-medium">Firebase</span>
                     </div>
                 </div>
             </div>
@@ -173,8 +227,8 @@
         <!-- Projects Section -->
         <section id="projects" class="scroll-mt-24">
             <div class="flex items-center mb-10">
-                <div class="p-3 bg-pink-500/20 rounded-xl mr-4">
-                    <i class="fa-solid fa-briefcase text-pink-400 text-xl"></i>
+                <div class="p-3 bg-pink-500/10 dark:bg-pink-500/20 rounded-xl mr-4">
+                    <i class="fa-solid fa-briefcase text-pink-600 dark:text-pink-400 text-xl"></i>
                 </div>
                 <h2 class="text-3xl font-bold">Featured Projects</h2>
             </div>
@@ -182,33 +236,33 @@
                 <!-- Project 1 -->
                 <div class="group glass-card gradient-border-hover rounded-2xl p-8 transition-all duration-300 overflow-hidden flex flex-col md:flex-row md:items-center justify-between shadow-lg">
                     <div>
-                        <span class="text-xs font-mono text-purple-400 mb-2 block tracking-widest uppercase">2024</span>
-                        <h3 class="text-2xl font-bold mb-2 group-hover:text-purple-300 transition-colors">🛒 E-commerce 플랫폼 리뉴얼</h3>
-                        <p class="text-slate-400 max-w-xl">고객 구매 여정 최적화를 위한 대규모 리뉴얼 프로젝트를 주도했습니다.</p>
+                        <span class="text-xs font-mono text-purple-500 dark:text-purple-400 mb-2 block tracking-widest uppercase font-semibold">2024</span>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">🛒 E-commerce 플랫폼 리뉴얼</h3>
+                        <p class="text-slate-600 dark:text-slate-400 max-w-xl">고객 구매 여정 최적화를 위한 대규모 리뉴얼 프로젝트를 주도했습니다.</p>
                     </div>
-                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-white/60 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
+                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-slate-500 dark:text-white/60 hover:text-purple-600 dark:hover:text-white transition-colors bg-slate-100 dark:bg-white/5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 group-hover:bg-purple-500/10 dark:group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
                         View Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
                     </a>
                 </div>
                 <!-- Project 2 -->
                 <div class="group glass-card gradient-border-hover rounded-2xl p-8 transition-all duration-300 overflow-hidden flex flex-col md:flex-row md:items-center justify-between shadow-lg">
                     <div>
-                        <span class="text-xs font-mono text-purple-400 mb-2 block tracking-widest uppercase">2023</span>
-                        <h3 class="text-2xl font-bold mb-2 group-hover:text-purple-300 transition-colors">📱 모바일 반응형 대시보드 개발</h3>
-                        <p class="text-slate-400 max-w-xl">데이터 시각화를 포함한 실시간 관리자 대시보드를 구축했습니다.</p>
+                        <span class="text-xs font-mono text-purple-500 dark:text-purple-400 mb-2 block tracking-widest uppercase font-semibold">2023</span>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">📱 모바일 반응형 대시보드 개발</h3>
+                        <p class="text-slate-600 dark:text-slate-400 max-w-xl">데이터 시각화를 포함한 실시간 관리자 대시보드를 구축했습니다.</p>
                     </div>
-                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-white/60 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
+                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-slate-500 dark:text-white/60 hover:text-purple-600 dark:hover:text-white transition-colors bg-slate-100 dark:bg-white/5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 group-hover:bg-purple-500/10 dark:group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
                         View Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
                     </a>
                 </div>
                 <!-- Project 3 -->
                 <div class="group glass-card gradient-border-hover rounded-2xl p-8 transition-all duration-300 overflow-hidden flex flex-col md:flex-row md:items-center justify-between shadow-lg">
                     <div>
-                        <span class="text-xs font-mono text-purple-400 mb-2 block tracking-widest uppercase">2023</span>
-                        <h3 class="text-2xl font-bold mb-2 group-hover:text-purple-300 transition-colors">🎨 디자인 시스템 구축</h3>
-                        <p class="text-slate-400 max-w-xl">팀 내 생산성 향상을 위한 재사용 가능한 컴포넌트 라이브러리를 제작했습니다.</p>
+                        <span class="text-xs font-mono text-purple-500 dark:text-purple-400 mb-2 block tracking-widest uppercase font-semibold">2023</span>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">🎨 디자인 시스템 구축</h3>
+                        <p class="text-slate-600 dark:text-slate-400 max-w-xl">팀 내 생산성 향상을 위한 재사용 가능한 컴포넌트 라이브러리를 제작했습니다.</p>
                     </div>
-                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-white/60 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
+                    <a href="#" class="mt-6 md:mt-0 inline-flex items-center text-sm font-medium text-slate-500 dark:text-white/60 hover:text-purple-600 dark:hover:text-white transition-colors bg-slate-100 dark:bg-white/5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 group-hover:bg-purple-500/10 dark:group-hover:bg-purple-500/20 group-hover:border-purple-500/50">
                         View Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
                     </a>
                 </div>
@@ -217,23 +271,23 @@
 
         <!-- Contact Section -->
         <section id="contact" class="scroll-mt-24 pb-20">
-            <div class="bg-gradient-to-r from-purple-600/20 to-indigo-600/20 border border-white/10 rounded-3xl p-10 md:p-16 text-center backdrop-blur-sm shadow-2xl">
-                <h2 class="text-4xl font-bold mb-6">Let's Connect!</h2>
-                <p class="text-lg text-slate-300 mb-12 max-w-xl mx-auto">
+            <div class="bg-gradient-to-r from-purple-600/10 to-indigo-600/10 dark:from-purple-600/20 dark:to-indigo-600/20 border border-purple-200 dark:border-white/10 rounded-3xl p-10 md:p-16 text-center backdrop-blur-sm shadow-2xl">
+                <h2 class="text-4xl font-bold mb-6 text-slate-900 dark:text-white">Let's Connect!</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 mb-12 max-w-xl mx-auto">
                     새로운 프로젝트나 협업 기회는 언제든 환영합니다. 아래 채널을 통해 연락 주세요.
                 </p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:seoyeon.kim@example.com" class="flex items-center px-6 py-3 bg-white text-slate-900 rounded-full font-bold hover:bg-purple-100 transition-all transform hover:-translate-y-1">
+                    <a href="mailto:seoyeon.kim@example.com" class="flex items-center px-6 py-3 bg-purple-600 text-white dark:bg-white dark:text-slate-900 rounded-full font-bold hover:bg-purple-700 dark:hover:bg-purple-100 transition-all transform hover:-translate-y-1 shadow-lg shadow-purple-200 dark:shadow-none">
                         <i class="fa-solid fa-envelope mr-2"></i> Email Me
                     </a>
                     <div class="flex gap-4">
-                        <a href="https://github.com/seoyeonkim" target="_blank" class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-all hover:scale-110">
+                        <a href="https://github.com/seoyeonkim" target="_blank" class="p-3 bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white rounded-full hover:bg-slate-300 dark:hover:bg-white/20 transition-all hover:scale-110">
                             <i class="fa-brands fa-github text-2xl"></i>
                         </a>
-                        <a href="https://linkedin.com/in/seoyeonkim" target="_blank" class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-all hover:scale-110">
+                        <a href="https://linkedin.com/in/seoyeonkim" target="_blank" class="p-3 bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white rounded-full hover:bg-slate-300 dark:hover:bg-white/20 transition-all hover:scale-110">
                             <i class="fa-brands fa-linkedin text-2xl"></i>
                         </a>
-                        <a href="https://seoyeon.dev" target="_blank" class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-all hover:scale-110">
+                        <a href="https://seoyeon.dev" target="_blank" class="p-3 bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white rounded-full hover:bg-slate-300 dark:hover:bg-white/20 transition-all hover:scale-110">
                             <i class="fa-solid fa-globe text-2xl"></i>
                         </a>
                     </div>
@@ -244,7 +298,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-10 text-center border-t border-white/5 text-white/40 text-sm">
+    <footer class="py-10 text-center border-t border-slate-200 dark:border-white/5 text-slate-400 dark:text-white/40 text-sm">
         <p>&copy; 2024 김서연 (Kim Seoyeon). Built with HTML & Tailwind CSS.</p>
     </footer>
 
